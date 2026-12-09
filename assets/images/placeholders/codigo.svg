@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">EDITOR ILUSTRATIVO</text>
+<rect x="136" y="107" width="588" height="318" rx="12" fill="#204763" stroke="#16354f" stroke-width="2"/><path d="M137 151h586" stroke="#6b93ae" stroke-width="1.5"/><circle cx="161" cy="129" r="4" fill="#9ec4e2"/><circle cx="180" cy="129" r="4" fill="#9ec4e2"/><circle cx="199" cy="129" r="4" fill="#9ec4e2"/><path d="M158 174h12m23 0h46m11 0h93" stroke="#cce4f4" stroke-width="5" stroke-linecap="round"/><path d="M158 199h12m45 0h80m11 0h161" stroke="#76b7ea" stroke-width="5" stroke-linecap="round"/><path d="M158 224h12m67 0h63m11 0h126" stroke="#8fceb9" stroke-width="5" stroke-linecap="round"/><path d="M158 249h12m23 0h112m11 0h224" stroke="#cce4f4" stroke-width="5" stroke-linecap="round"/><path d="M158 274h12m45 0h50m11 0h100" stroke="#76b7ea" stroke-width="5" stroke-linecap="round"/><path d="M158 299h12m67 0h89m11 0h178" stroke="#8fceb9" stroke-width="5" stroke-linecap="round"/><path d="M158 324h12m23 0h70m11 0h140" stroke="#cce4f4" stroke-width="5" stroke-linecap="round"/><path d="M158 349h12m45 0h37m11 0h75" stroke="#76b7ea" stroke-width="5" stroke-linecap="round"/><path d="M158 374h12m67 0h80m11 0h160" stroke="#8fceb9" stroke-width="5" stroke-linecap="round"/>
+</svg>

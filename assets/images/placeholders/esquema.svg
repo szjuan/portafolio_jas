@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">ESQUEMÁTICO ILUSTRATIVO</text>
+
+<g stroke="#3f77a6" stroke-width="3" fill="none"><path d="M179 197h100l10-12 12 24 12-24 12 24 12-12h106v144H179V197m264 0h169v144H443m-220-86h120v86m-97-98v24m11-24v24m-77 74v31m-19 0h38m-31 9h24m-19 9h14m412-124h69m-36-14v28"/></g>
+<g fill="#e6f0fa" stroke="#2d608b" stroke-width="2"><rect x="537" y="232" width="75" height="66" rx="3"/><circle cx="443" cy="197" r="5"/><circle cx="343" cy="341" r="5"/><circle cx="443" cy="341" r="5"/><circle cx="658" cy="266" r="7"/></g>
+
+</svg>

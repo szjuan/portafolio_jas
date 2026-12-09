@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="620" height="620" fill="url(#base)"/><rect width="620" height="620" fill="url(#grid)"/>
+<path d="M45 76V43h33m464 0h33v33m0 468v33h-33m-464 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/>
+
+  <g fill="none" stroke="#a1b8ce">
+    <circle cx="310" cy="310" r="207"/><circle cx="310" cy="310" r="171" stroke-dasharray="3 6"/>
+    <path d="M310 66v488M66 310h488M164 164l292 292m0-292L164 456" opacity=".7"/>
+    <circle cx="310" cy="310" r="137"/><rect x="103" y="103" width="414" height="414" rx="5"/>
+  </g>
+  <circle cx="310" cy="310" r="112" fill="#e5eff8" stroke="#9bb8d2"/>
+  <g fill="none" stroke="#507ba3" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="310" cy="277" r="32"/>
+    <path d="M248 365v-9c0-20 26-36 62-36s62 16 62 36v9"/>
+  </g>
+  <g fill="#3974a9"><circle cx="310" cy="103" r="4"/><circle cx="517" cy="310" r="4"/><circle cx="310" cy="517" r="4"/><circle cx="103" cy="310" r="4"/></g>
+  <path d="M87 101v-14h14m418 0h14v14m0 418v14h-14m-418 0H87v-14" fill="none" stroke="#507ba3" stroke-width="2"/>
+
+</svg>

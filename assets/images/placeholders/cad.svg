@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">DIBUJO TÉCNICO</text>
+
+<g fill="none" stroke="#6e98bc" stroke-width="1.4" stroke-dasharray="7 5"><path d="M139 270h582M431 88v364M213 155h436v234H213z"/></g>
+<g fill="#e6f1fb" stroke="#315e86" stroke-width="2.7"><path d="M240 227h90l43-55h113l54 55h79v84h-79l-54 55H373l-43-55h-90z"/><circle cx="430" cy="269" r="69"/></g>
+<g fill="none" stroke="#6b94b7" stroke-width="2"><circle cx="430" cy="269" r="36"/><circle cx="430" cy="269" r="54" stroke-dasharray="4 5"/><circle cx="275" cy="269" r="14"/><circle cx="580" cy="269" r="14"/><path d="M240 354v64m379-64v64m-380-17h381m-381 0 13-5m-13 5 13 5m368-5-13-5m13 5-13 5"/></g>
+
+</svg>

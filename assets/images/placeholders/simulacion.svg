@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">FLUJO ILUSTRATIVO</text>
+<path d="M133 172Q290 -10 423 115T728 81" fill="none" stroke="#2e6ca6" stroke-width="3"/><path d="M133 195Q290 13 423 138T728 104" fill="none" stroke="#548db8" stroke-width="2"/><path d="M133 218Q290 36 423 161T728 127" fill="none" stroke="#82a9c8" stroke-width="2"/><path d="M133 241Q290 59 423 184T728 150" fill="none" stroke="#2e6ca6" stroke-width="3"/><path d="M133 264Q290 82 423 207T728 173" fill="none" stroke="#548db8" stroke-width="2"/><path d="M133 287Q290 105 423 230T728 196" fill="none" stroke="#82a9c8" stroke-width="2"/><path d="M133 310Q290 128 423 253T728 219" fill="none" stroke="#2e6ca6" stroke-width="3"/><path d="M133 333Q290 151 423 276T728 242" fill="none" stroke="#548db8" stroke-width="2"/><path d="M133 356Q290 174 423 299T728 265" fill="none" stroke="#82a9c8" stroke-width="2"/><path d="M133 379Q290 197 423 322T728 288" fill="none" stroke="#2e6ca6" stroke-width="3"/><path d="M133 402Q290 220 423 345T728 311" fill="none" stroke="#548db8" stroke-width="2"/><path d="M133 425Q290 243 423 368T728 334" fill="none" stroke="#82a9c8" stroke-width="2"/><ellipse cx="438" cy="273" rx="92" ry="48" transform="rotate(17 438 273)" fill="#d4e5f4" stroke="#386d99" stroke-width="3"/>
+</svg>

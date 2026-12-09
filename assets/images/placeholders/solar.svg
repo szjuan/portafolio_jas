@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">DIAGRAMA FUNCIONAL</text>
+
+<g fill="none" stroke="#3f77a6" stroke-width="4"><path d="M311 269h75m-12-11 11 11-11 11m110-11h70m-12-11 11 11-11 11"/><path d="M227 318v34h406v-34" stroke-dasharray="8 7"/></g>
+<g fill="url(#metal)" stroke="#325d84" stroke-width="3"><rect x="148" y="201" width="157" height="122" rx="8"/><rect x="388" y="207" width="96" height="116" rx="10"/><rect x="556" y="220" width="149" height="98" rx="10"/><path d="M705 249h13v40h-13"/></g>
+<g stroke="#7299bc" stroke-width="2"><path d="M156 232h140m-140 29h140m-140 29h140m-108-82v108m38-108v108m39-108v108"/></g>
+<g fill="none" stroke="#234e74" stroke-width="4" stroke-linecap="round"><path d="m440 230-20 31h18l-7 34 25-37h-17l1-28"/><path d="M590 269h22m-11-11v22m50-11h22"/></g>
+<g fill="#254f73" font-family="sans-serif" font-size="16" text-anchor="middle"><text x="227" y="382">Panel solar</text><text x="436" y="382">Controlador</text><text x="632" y="382">Batería y BMS</text></g>
+
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#b6cbe0" opacity=".55"/></pattern>
+  <radialGradient id="base" cx=".49" cy=".42" r=".8"><stop stop-color="#f1f6fc"/><stop offset="1" stop-color="#cbddef"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1f7fc"/><stop offset=".6" stop-color="#9fbedb"/><stop offset="1" stop-color="#6c97bf"/></linearGradient>
+</defs>
+<rect width="860" height="540" fill="url(#base)"/><rect width="860" height="540" fill="url(#grid)"/>
+<path d="M45 76V43h33m704 0h33v33m0 388v33h-33m-704 0H45v-33" fill="none" stroke="#8eabc6" stroke-width="1.5"/><text x="814" y="69" text-anchor="end" fill="#557695" font-family="monospace" font-size="13" letter-spacing="2">GRÁFICA ILUSTRATIVA</text>
+
+<path d="M163 141v254h547M163 184h547m-547 53h547m-547 52h547m-547 53h547" fill="none" stroke="#89a9c5" stroke-width="1.4"/>
+<path d="M177 348q58-45 126-38t132-46 132-60 129-28" fill="none" stroke="#2866a0" stroke-width="4"/>
+<path d="M178 367q77-12 139-51t150-20 228-56" fill="none" stroke="#729dbe" stroke-width="4" stroke-dasharray="9 7"/>
+<g fill="#245f97"><circle cx="178" cy="348" r="6"/><circle cx="435" cy="264" r="6"/><circle cx="568" cy="204" r="6"/><circle cx="695" cy="176" r="6"/></g>
+
+</svg>
