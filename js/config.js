@@ -2,7 +2,7 @@
 const graphics = './assets/images/placeholders/';
 
 export const profile = {
-  name: '',
+  name: 'Juan Andres Sanchez',
   focus: 'Diseño, control y tecnología',
   description: 'Soy estudiante de Ingeniería Mecánica. Me interesa desarrollar soluciones que integren diseño mecánico, mecatrónica, sistemas embebidos, control y energías renovables.',
   university: 'Pontificia Universidad Javeriana',

@@ -5,8 +5,10 @@ import { element, mountShowrooms, projectShowroom, skillShowroom, tagList } from
 const nav = document.querySelector('#navegacion');
 const menu = document.querySelector('.menu-toggle');
 const mobile = matchMedia('(max-width: 680px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map(({ hash }) => document.querySelector(hash));
+const screenBodies = sections.map((section) => section.querySelector('.screen-body'));
 const header = document.querySelector('.site-header');
 
 function toggleMenu(open = false) {
@@ -35,18 +37,32 @@ for (const [index, link] of links.entries()) {
 }
 
 let activeLink = nav.querySelector('[aria-current]');
-function screenIndex(headerBottom) {
+let screenAnimation;
+reducedMotion.addEventListener('change', (event) => {
+  if (event.matches) screenAnimation?.cancel();
+});
+
+function screenIndex(threshold) {
   return sections.reduce((active, section, index) => {
-    return section.getBoundingClientRect().top <= headerBottom + 2 ? index : active;
+    return section.getBoundingClientRect().top <= threshold + 2 ? index : active;
   }, 0);
 }
 
 function updateSection() {
-  const current = screenIndex(header.getBoundingClientRect().bottom);
+  const headerBottom = header.getBoundingClientRect().bottom;
+  const current = screenIndex((headerBottom + window.innerHeight) / 2);
   if (activeLink === links[current]) return;
+  const direction = current > links.indexOf(activeLink) ? 1 : -1;
   activeLink?.removeAttribute('aria-current');
   activeLink = links[current];
   activeLink.setAttribute('aria-current', 'location');
+
+  screenAnimation?.cancel();
+  if (reducedMotion.matches) return;
+  screenAnimation = screenBodies[current].animate([
+    { opacity: 0.7, transform: `translateY(${direction * 9}px)` },
+    { opacity: 1, transform: 'translateY(0)' },
+  ], { duration: 270, easing: 'ease-out' });
 }
 
 window.addEventListener('scroll', updateSection, { passive: true });
@@ -92,13 +108,14 @@ window.addEventListener('wheel', (event) => {
   if (Math.abs(wheelDistance) < 42) return;
 
   wheelHandled = true;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  transitionUntil = now + (reducedMotion ? 0 : 500);
+  transitionUntil = now + (reducedMotion.matches ? 0 : 500);
   const enterFromBelow = direction < 0 && next.offsetHeight > window.innerHeight - headerBottom;
   next.scrollIntoView({ block: enterFromBelow ? 'end' : 'start' });
 }, { passive: false });
 
-document.querySelector('#identidad').textContent = profile.name || 'Portafolio personal · JAS';
+const headerName = document.querySelector('.header-name');
+if (profile.name) headerName.textContent = profile.name;
+document.querySelector('#identidad').textContent = headerName.textContent;
 document.querySelector('#enfoque').textContent = profile.focus;
 document.querySelector('#descripcion').textContent = profile.description;
 document.querySelector('#universidad').textContent = profile.university;

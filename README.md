@@ -28,7 +28,7 @@ Abre [http://localhost:8000](http://localhost:8000). El servidor local permite c
 
 ## Personalizar el perfil y el contacto
 
-- Edita `profile.name`, `focus`, `description`, `university` e `interests` en `js/config.js`. Con el nombre vacío se muestran las iniciales JAS.
+- Edita `profile.name`, `focus`, `description`, `university` e `interests` en `js/config.js`. El nombre se muestra en el encabezado y en Inicio. Actualiza también el nombre de respaldo y los títulos de la página en `index.html`.
 - Guarda tu retrato en `assets/images/profile/` y cambia `profile.portrait.src`, `alt` y `caption`. Utiliza un texto alternativo breve que identifique a la persona.
 - Configura `profile.contact.email` con la dirección de correo y `linkedin` y `github` con sus URL completas. Los campos vacíos se omiten.
 - Para publicar la hoja de vida, guarda el PDF en `assets/documents/resume.pdf` y configura `profile.contact.resume` con `'./assets/documents/resume.pdf'`. El botón se muestra cuando el servidor confirma que el PDF está disponible.

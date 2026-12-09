@@ -1,9 +1,8 @@
 @media (max-width: 950px) {
   .shell { width: calc(100% - 64px); }
-  .hero { gap: 32px; }
 }
 @media (max-width: 800px) {
-  .skill-track { grid-auto-columns: calc((100% - 14px) / 2); }
+  .skill-track { grid-auto-columns: calc((100% - var(--skill-gap)) / 2); }
 }
 @media (max-width: 680px) {
   :root { --header-height: 61px; }
@@ -13,16 +12,14 @@
   .site-header nav a { padding-block: 11px; min-height: 44px; }
   .site-header nav[hidden] { display: none; }
   .site-header nav:not([hidden]) { border-top: 1px solid var(--line); }
-  .hero { grid-template-columns: 1fr; gap: 25px; padding-block: 35px 37px; }
+  .hero .screen-body { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .gallery-screen { padding-top: 24px; }
   .hero h1 { font-size: clamp(2.85rem, 11vw, 4.6rem); }
   .portrait { width: min(100%, 440px); }
   .portrait img { aspect-ratio: 1.35; }
-  .projects-section, .skills-section { padding-block: 24px; }
-  .section-heading { margin-bottom: 16px; }
-  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 16px; }
   .slide-visual:has(.media-button) { min-height: 0; aspect-ratio: 16 / 10; }
   .slide-copy { align-self: start; }
-  .project-controls { padding-inline: 8px; }
 }
 @media (max-width: 500px) {
   .skill-track { grid-auto-columns: 82%; }

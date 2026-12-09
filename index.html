@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="JAS. | Portafolio de ingeniería">
+  <meta property="og:title" content="Juan Andres Sanchez | Portafolio de ingeniería">
   <meta property="og:description" content="Proyectos de diseño, manufactura, mecatrónica, electrónica y sistemas de control.">
-  <title>JAS. | Portafolio de ingeniería</title>
+  <title>Juan Andres Sanchez | Portafolio de ingeniería</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/main.css">
@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="header-identity" href="#inicio">
-        <span class="header-name">Juan Andres Sanche</span>
+        <span class="header-name">Juan Andres Sanchez</span>
         <span class="header-role">Ingeniero Mecanico.</span>
       </a>
       <button class="menu-toggle secondary" type="button" aria-expanded="false" aria-controls="navegacion" hidden>Menú</button>
@@ -35,33 +35,37 @@
     </div>
   </header>
   <main id="contenido" tabindex="-1">
-    <section class="screen hero shell" id="inicio" aria-labelledby="titulo">
-      <div class="hero-copy">
-        <p class="eyebrow" id="identidad">Portafolio personal · JAS</p>
-        <h1 id="titulo">Ingeniería<br>mecánica<span>.</span></h1>
-        <p class="hero-subtitle" id="enfoque">Diseño, control y tecnología</p>
-        <p class="hero-description" id="descripcion">Soy estudiante de Ingeniería Mecánica. Me interesa desarrollar soluciones que integren diseño mecánico, mecatrónica, sistemas embebidos, control y energías renovables.</p>
-        <p class="education">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Zm4 2v4.5c3.5 2.6 7.5 2.6 11 0V11m4-2v6"/></svg>
-          <span id="universidad">Pontificia Universidad Javeriana</span>
-        </p>
-        <ul class="tags hero-tags" id="intereses" aria-label="Intereses profesionales"></ul>
-        <a class="primary" href="#proyectos">Explorar proyectos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+    <section class="screen hero" id="inicio" aria-labelledby="titulo">
+      <div class="screen-body shell">
+        <div class="hero-copy">
+          <p class="eyebrow" id="identidad">Juan Andres Sanchez</p>
+          <h1 id="titulo">Ingeniería<br>mecánica<span>.</span></h1>
+          <p class="hero-subtitle" id="enfoque">Diseño, control y tecnología</p>
+          <p class="hero-description" id="descripcion">Soy estudiante de Ingeniería Mecánica. Me interesa desarrollar soluciones que integren diseño mecánico, mecatrónica, sistemas embebidos, control y energías renovables.</p>
+          <p class="education">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Zm4 2v4.5c3.5 2.6 7.5 2.6 11 0V11m4-2v6"/></svg>
+            <span id="universidad">Pontificia Universidad Javeriana</span>
+          </p>
+          <ul class="tags hero-tags" id="intereses" aria-label="Intereses profesionales"></ul>
+          <a class="primary" href="#proyectos">Explorar proyectos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+        </div>
+        <figure class="portrait">
+          <img id="retrato" src="./assets/images/placeholders/perfil.svg" alt="Marco gráfico provisional para el retrato" width="620" height="620" fetchpriority="high">
+          <figcaption><span>JAS.</span><span id="retrato-pie">Retrato pendiente</span></figcaption>
+        </figure>
       </div>
-      <figure class="portrait">
-        <img id="retrato" src="./assets/images/placeholders/perfil.svg" alt="Marco gráfico provisional para el retrato" width="620" height="620" fetchpriority="high">
-        <figcaption><span>JAS.</span><span id="retrato-pie">Retrato pendiente</span></figcaption>
-      </figure>
     </section>
-    <section class="screen projects-section shell" id="proyectos" aria-labelledby="proyectos-titulo">
-      <div class="section-heading" id="proyectos-encabezado">
-        <h2 id="proyectos-titulo">Proyectos</h2>
+    <section class="screen gallery-screen" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="screen-body shell">
+        <div class="section-heading" id="proyectos-encabezado">
+          <h2 id="proyectos-titulo">Proyectos</h2>
+        </div>
+        <div id="lista-proyectos"></div>
+        <noscript><p>Activa JavaScript para explorar la galería de proyectos.</p></noscript>
       </div>
-      <div id="lista-proyectos"></div>
-      <noscript><p>Activa JavaScript para explorar la galería de proyectos.</p></noscript>
     </section>
-    <section class="screen skills-section" id="habilidades" aria-labelledby="habilidades-titulo">
-      <div class="shell">
+    <section class="screen gallery-screen skills-section" id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="screen-body shell">
         <div class="section-heading" id="habilidades-encabezado">
           <h2 id="habilidades-titulo">Habilidades técnicas</h2>
         </div>
@@ -70,7 +74,7 @@
       </div>
     </section>
     <section class="screen contact-section" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="contact-panel shell">
+      <div class="screen-body contact-content shell">
         <div>
           <h2 id="contacto-titulo">Conectemos</h2>
           <p id="contacto-descripcion">Me interesan los nuevos retos de ingeniería, las colaboraciones técnicas y las oportunidades profesionales.</p>
