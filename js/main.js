@@ -35,13 +35,14 @@ for (const [index, link] of links.entries()) {
 }
 
 let activeLink = nav.querySelector('[aria-current]');
-function updateSection() {
-  const threshold = header.getBoundingClientRect().height + 65;
-  const atBottom = window.scrollY > 0
-    && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  const current = atBottom ? links.length - 1 : sections.reduce((active, section, index) => {
-    return section.getBoundingClientRect().top <= threshold ? index : active;
+function screenIndex(headerBottom) {
+  return sections.reduce((active, section, index) => {
+    return section.getBoundingClientRect().top <= headerBottom + 2 ? index : active;
   }, 0);
+}
+
+function updateSection() {
+  const current = screenIndex(header.getBoundingClientRect().bottom);
   if (activeLink === links[current]) return;
   activeLink?.removeAttribute('aria-current');
   activeLink = links[current];
@@ -51,6 +52,51 @@ function updateSection() {
 window.addEventListener('scroll', updateSection, { passive: true });
 window.addEventListener('resize', updateSection);
 window.addEventListener('load', updateSection);
+
+let wheelDistance = 0;
+let lastWheel = -Infinity;
+let wheelHandled = false;
+let transitionUntil = -Infinity;
+
+window.addEventListener('wheel', (event) => {
+  if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+    || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || document.querySelector('#visor').open) return;
+
+  const now = performance.now();
+  if (now - lastWheel > 170) {
+    wheelDistance = 0;
+    wheelHandled = false;
+  }
+  lastWheel = now;
+  if (wheelHandled || now < transitionUntil) {
+    event.preventDefault();
+    return;
+  }
+
+  const direction = Math.sign(event.deltaY);
+  const headerBottom = header.getBoundingClientRect().bottom;
+  const current = screenIndex(headerBottom);
+  const bounds = sections[current].getBoundingClientRect();
+  const next = sections[current + direction];
+
+  // Deja que el navegador recorra una sección alta hasta su borde.
+  if (!next || (direction > 0 ? bounds.bottom > window.innerHeight + 2 : bounds.top < headerBottom - 2)) {
+    wheelDistance = 0;
+    return;
+  }
+
+  event.preventDefault();
+  const unit = [1, 16, window.innerHeight][event.deltaMode];
+  if (Math.sign(wheelDistance) !== direction) wheelDistance = 0;
+  wheelDistance += event.deltaY * unit;
+  if (Math.abs(wheelDistance) < 42) return;
+
+  wheelHandled = true;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  transitionUntil = now + (reducedMotion ? 0 : 500);
+  const enterFromBelow = direction < 0 && next.offsetHeight > window.innerHeight - headerBottom;
+  next.scrollIntoView({ block: enterFromBelow ? 'end' : 'start' });
+}, { passive: false });
 
 document.querySelector('#identidad').textContent = profile.name || 'Portafolio personal · JAS';
 document.querySelector('#enfoque').textContent = profile.focus;

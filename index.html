@@ -21,7 +21,10 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="#inicio" aria-label="JAS. Ir al inicio">JAS<span>.</span></a>
+      <a class="header-identity" href="#inicio">
+        <span class="header-name">Juan Andres Sanche</span>
+        <span class="header-role">Ingeniero Mecanico.</span>
+      </a>
       <button class="menu-toggle secondary" type="button" aria-expanded="false" aria-controls="navegacion" hidden>Menú</button>
       <nav id="navegacion" aria-label="Navegación principal">
         <a href="#inicio" aria-current="location">Inicio</a>
@@ -32,7 +35,7 @@
     </div>
   </header>
   <main id="contenido" tabindex="-1">
-    <section class="hero shell" id="inicio" aria-labelledby="titulo">
+    <section class="screen hero shell" id="inicio" aria-labelledby="titulo">
       <div class="hero-copy">
         <p class="eyebrow" id="identidad">Portafolio personal · JAS</p>
         <h1 id="titulo">Ingeniería<br>mecánica<span>.</span></h1>
@@ -50,37 +53,38 @@
         <figcaption><span>JAS.</span><span id="retrato-pie">Retrato pendiente</span></figcaption>
       </figure>
     </section>
-    <section class="projects-section shell" id="proyectos" aria-labelledby="proyectos-titulo">
+    <section class="screen projects-section shell" id="proyectos" aria-labelledby="proyectos-titulo">
       <div class="section-heading" id="proyectos-encabezado">
         <h2 id="proyectos-titulo">Proyectos</h2>
       </div>
       <div id="lista-proyectos"></div>
+      <noscript><p>Activa JavaScript para explorar la galería de proyectos.</p></noscript>
     </section>
-    <section class="skills-section" id="habilidades" aria-labelledby="habilidades-titulo">
+    <section class="screen skills-section" id="habilidades" aria-labelledby="habilidades-titulo">
       <div class="shell">
         <div class="section-heading" id="habilidades-encabezado">
           <h2 id="habilidades-titulo">Habilidades técnicas</h2>
         </div>
         <div id="lista-habilidades"></div>
+        <noscript><p>Activa JavaScript para explorar la galería de habilidades.</p></noscript>
       </div>
     </section>
-    <section class="contact-section shell" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="contact-panel">
+    <section class="screen contact-section" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact-panel shell">
         <div>
           <h2 id="contacto-titulo">Conectemos</h2>
           <p id="contacto-descripcion">Me interesan los nuevos retos de ingeniería, las colaboraciones técnicas y las oportunidades profesionales.</p>
         </div>
         <div class="contact-actions" id="contacto-enlaces"></div>
       </div>
+      <footer class="site-footer" role="contentinfo">
+        <div class="shell footer-inner">
+          <a class="wordmark" href="#inicio" aria-label="JAS. Ir al inicio">JAS<span>.</span></a>
+          <p>Portafolio de ingeniería <span aria-hidden="true">·</span> <time id="anio"></time></p>
+        </div>
+      </footer>
     </section>
-    <noscript><p class="shell">Activa JavaScript para explorar las galerías de proyectos y habilidades.</p></noscript>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="wordmark" href="#inicio" aria-label="JAS. Ir al inicio">JAS<span>.</span></a>
-      <p>Portafolio de ingeniería <span aria-hidden="true">·</span> <time id="anio"></time></p>
-    </div>
-  </footer>
   <dialog class="lightbox" id="visor" aria-labelledby="visor-titulo">
     <div class="viewer">
       <header class="viewer-head">

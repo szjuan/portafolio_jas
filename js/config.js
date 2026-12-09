@@ -6,7 +6,7 @@ export const profile = {
   focus: 'Diseño, control y tecnología',
   description: 'Soy estudiante de Ingeniería Mecánica. Me interesa desarrollar soluciones que integren diseño mecánico, mecatrónica, sistemas embebidos, control y energías renovables.',
   university: 'Pontificia Universidad Javeriana',
-  interests: ['Diseño mecánico', 'Mecatrónica', 'Sistemas embebidos', 'Control', 'Energías renovables', 'Manufactura'],
+  interests: ['Diseño mecánico', 'Mecatrónica', 'Sistemas embebidos', 'Control', 'Manufactura'],
   portrait: { src: graphics + 'perfil.svg', alt: 'Marco gráfico provisional para el retrato', caption: 'Retrato pendiente' },
   contact: {
     description: 'Me interesan los nuevos retos de ingeniería, las colaboraciones técnicas y las oportunidades profesionales.',

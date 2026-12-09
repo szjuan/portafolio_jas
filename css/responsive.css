@@ -17,13 +17,12 @@
   .hero h1 { font-size: clamp(2.85rem, 11vw, 4.6rem); }
   .portrait { width: min(100%, 440px); }
   .portrait img { aspect-ratio: 1.35; }
-  .projects-section { padding-block: 25px 39px; }
+  .projects-section, .skills-section { padding-block: 24px; }
   .section-heading { margin-bottom: 16px; }
   .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .slide-visual:has(.media-button) { min-height: 0; aspect-ratio: 16 / 10; }
   .slide-copy { align-self: start; }
   .project-controls { padding-inline: 8px; }
-  .skills-section, .contact-section { padding-block: 36px; }
 }
 @media (max-width: 500px) {
   .skill-track { grid-auto-columns: 82%; }

@@ -1,6 +1,6 @@
 # JAS. | Portafolio de ingeniería
 
-Portafolio de una sola página en español para presentar proyectos de ingeniería mecánica, mecatrónica, electrónica, energías renovables y control. Funciona con HTML5, CSS3, JavaScript Vanilla e ilustraciones SVG locales.
+Portafolio en español para presentar proyectos de ingeniería mecánica, mecatrónica, electrónica, energías renovables y control. Inicio, Proyectos, Habilidades y Contacto ocupan cuatro pantallas que se recorren con desplazamiento vertical o desde el menú superior. El navegador ajusta el desplazamiento al inicio de cada sección y permite recorrer el contenido que supera la altura de la pantalla. Funciona con HTML5, CSS3, JavaScript Vanilla e ilustraciones SVG locales.
 
 ## Vista local
 
