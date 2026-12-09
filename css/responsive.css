@@ -19,15 +19,10 @@
   .portrait img { aspect-ratio: 1.35; }
   .projects-section { padding-block: 25px 39px; }
   .section-heading { margin-bottom: 16px; }
-  .project-list { gap: 18px; }
-  .project-head { padding: 10px 12px; gap: 4px 9px; }
-  .project-category { width: 100%; margin-left: 0; }
   .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .slide-visual:has(.media-button) { min-height: 0; aspect-ratio: 16 / 10; }
   .slide-copy { align-self: start; }
   .project-controls { padding-inline: 8px; }
-  .position { flex-wrap: wrap; gap: 0 8px; }
-  .dot { width: 28px; height: 30px; }
   .skills-section, .contact-section { padding-block: 36px; }
 }
 @media (max-width: 500px) {

@@ -1,6 +1,6 @@
 import { profile, projects, skillGroups } from './config.js';
 import { createLightbox } from './lightbox.js';
-import { element, projectShowroom, skillShowroom, tagList } from './showroom.js';
+import { element, mountShowrooms, projectShowroom, skillShowroom, tagList } from './showroom.js';
 
 const nav = document.querySelector('#navegacion');
 const menu = document.querySelector('.menu-toggle');
@@ -68,13 +68,18 @@ yearElement.dateTime = year;
 yearElement.textContent = year;
 
 const lightbox = createLightbox();
-const projectList = document.querySelector('#lista-proyectos');
-const skillList = document.querySelector('#lista-habilidades');
 const projectViews = projects.map((project, index) => projectShowroom(project, index, lightbox)).filter(Boolean);
 const skillViews = skillGroups.filter(({ cards }) => cards.length).map((group) => skillShowroom(group, lightbox));
-projectList.append(...projectViews.map(({ node }) => node));
-skillList.append(...skillViews.map(({ node }) => node));
-for (const view of [...projectViews, ...skillViews]) view.connect();
+mountShowrooms(
+  document.querySelector('#lista-proyectos'),
+  document.querySelector('#proyectos-encabezado'),
+  projectViews, 'Proyectos', 'Proyecto anterior', 'Proyecto siguiente',
+);
+mountShowrooms(
+  document.querySelector('#lista-habilidades'),
+  document.querySelector('#habilidades-encabezado'),
+  skillViews, 'Grupos de habilidades', 'Grupo anterior', 'Grupo siguiente',
+);
 
 async function renderContact({ email, linkedin, github, resume, description }) {
   document.querySelector('#contacto-descripcion').textContent = description;

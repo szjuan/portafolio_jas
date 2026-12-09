@@ -23,6 +23,7 @@ export function createLightbox() {
     title.textContent = photo.title;
     image.src = photo.src;
     image.alt = photo.alt;
+    image.toggleAttribute('data-provisional', Boolean(photo.provisional));
     controls.hidden = gallery.length < 2;
     counter.textContent = `${active + 1} de ${gallery.length}`;
   }

@@ -23,13 +23,73 @@ export function icon(name) {
   return svg;
 }
 
-function arrow(direction, label, track) {
+function arrow(direction, label, target) {
   const button = element('button', 'icon-button');
   button.type = 'button';
   button.setAttribute('aria-label', label);
-  button.setAttribute('aria-controls', track.id);
+  button.setAttribute('aria-controls', target.id);
   button.append(icon(direction));
   return button;
+}
+
+function pagination(items) {
+  const dots = element('div', 'dots');
+  const status = element('span', 'visually-hidden');
+  status.setAttribute('role', 'status');
+  const buttons = items.map(({ id, label }) => {
+    const dot = element('button', 'dot');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Ir a ${label}`);
+    dot.setAttribute('aria-controls', id);
+    return dot;
+  });
+  dots.append(...buttons, status);
+  return {
+    node: dots,
+    connect(select) {
+      buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    },
+    update(active) {
+      buttons.forEach((button, index) => {
+        if (index === active) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      status.textContent = `${items[active].label}, ${active + 1} de ${items.length}`;
+    },
+  };
+}
+
+export function mountShowrooms(container, heading, views, label, previousLabel, nextLabel) {
+  if (!views.length) return;
+  const controls = element('div', 'collection-controls');
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', label);
+  const previous = arrow('previous', previousLabel, container);
+  const next = arrow('next', nextLabel, container);
+  const pager = pagination(views.map(({ node, title }) => ({ id: node.id, label: title })));
+  let active = 0;
+
+  function select(index) {
+    if (!views[index]) return;
+    views.forEach(({ node }, position) => {
+      if (position !== index && !node.hidden) node.querySelectorAll('video').forEach((video) => video.pause());
+      node.hidden = position !== index;
+    });
+    active = index;
+    pager.update(index);
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === views.length - 1));
+  }
+
+  controls.append(previous, pager.node, next);
+  controls.hidden = views.length < 2;
+  heading.append(controls);
+  select(0);
+  container.append(...views.map(({ node }) => node));
+  for (const view of views) view.connect();
+  pager.connect(select);
+  previous.addEventListener('click', () => select(active - 1));
+  next.addEventListener('click', () => select(active + 1));
 }
 
 export function tagList(tags = [], list = element('ul', 'tags')) {
@@ -82,8 +142,6 @@ function mediaNode(media, title, open, eager = false) {
   return button;
 }
 
-const formatNumber = (number) => String(number).padStart(2, '0');
-
 function connectTrack(track, previous, next, onChange = () => {}) {
   const items = [...track.children];
   const itemOffset = (index) => items[index].offsetLeft - items[0].offsetLeft;
@@ -98,6 +156,7 @@ function connectTrack(track, previous, next, onChange = () => {}) {
   let lastIndex = -1;
 
   function refresh() {
+    if (!track.clientWidth) return;
     const index = currentIndex();
     previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
     next.setAttribute('aria-disabled', String(maxScroll() - track.scrollLeft <= 2));
@@ -149,15 +208,8 @@ export function projectShowroom(project, index, lightbox) {
   if (!slides.length) return null;
 
   const article = element('article', 'project');
-  const header = element('header', 'project-head');
-  const projectTitle = element('h3', 'project-title', project.title);
-  projectTitle.id = project.id;
-  article.setAttribute('aria-labelledby', project.id);
-  header.append(
-    element('span', 'project-number', `Proyecto ${formatNumber(index + 1)}`),
-    projectTitle,
-    element('span', 'project-category', project.category),
-  );
+  article.id = project.id;
+  article.setAttribute('aria-label', project.title);
   const track = makeTrack(`galeria-${project.id}`, `Galería de ${project.title}`);
   const gallery = slides.filter(({ media }) => media && media.type !== 'video')
     .map(({ label, media }) => ({ ...media, title: `${project.title} · ${label}` }));
@@ -177,8 +229,12 @@ export function projectShowroom(project, index, lightbox) {
       ));
     }
     const info = element('div', 'slide-copy');
-    if (position === 0) info.append(element('p', 'section-label', slide.label));
-    info.append(element('h4', '', position === 0 ? project.title : slide.label));
+    if (position === 0) {
+      info.append(
+        element('h3', 'project-title', project.title),
+        element('p', 'project-category', project.category),
+      );
+    }
     if (slide.description) info.append(element('p', 'slide-description', slide.description));
 
     const facts = { ...(position === 0 && project.status ? { Estado: project.status } : {}), ...slide.facts };
@@ -208,43 +264,31 @@ export function projectShowroom(project, index, lightbox) {
   const controls = element('div', 'project-controls');
   const previous = arrow('previous', 'Ventana anterior', track);
   const next = arrow('next', 'Ventana siguiente', track);
-  const position = element('div', 'position');
-  const dots = element('div', 'dots');
-  const status = element('span', 'counter');
-  status.setAttribute('aria-live', 'polite');
-  const buttons = slides.map((slide, slideIndex) => {
-    const dot = element('button', 'dot');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Ir a ${slide.label}`);
-    dot.setAttribute('aria-controls', panels[slideIndex].id);
-    return dot;
-  });
-  dots.append(...buttons);
-  position.append(dots, status);
-  controls.append(previous, position, next);
+  const pager = pagination(slides.map(({ label }, index) => ({ label, id: panels[index].id })));
+  controls.append(previous, pager.node, next);
   controls.hidden = slides.length < 2;
-  article.append(header, track, controls);
+  article.append(track, controls);
 
   return {
     node: article,
+    title: project.title,
     connect() {
       const go = connectTrack(track, previous, next, (active) => {
-        status.textContent = `${slides[active].label} · ${formatNumber(active + 1)} / ${formatNumber(slides.length)}`;
+        pager.update(active);
         panels.forEach((panel, panelIndex) => {
           if (panelIndex !== active && panel.contains(document.activeElement)) track.focus({ preventScroll: true });
           panel.inert = panelIndex !== active;
           if (panelIndex !== active) panel.querySelector('video')?.pause();
-          if (panelIndex === active) buttons[panelIndex].setAttribute('aria-current', 'true');
-          else buttons[panelIndex].removeAttribute('aria-current');
         });
       });
-      buttons.forEach((button, slideIndex) => button.addEventListener('click', () => go(slideIndex)));
+      pager.connect(go);
     },
   };
 }
 
 export function skillShowroom(group, lightbox) {
   const section = element('section', 'skill-group');
+  section.id = `grupo-${group.id}`;
   const heading = element('div', 'skill-heading');
   const title = element('h3', '', group.title);
   title.id = `habilidad-${group.id}`;
@@ -272,5 +316,5 @@ export function skillShowroom(group, lightbox) {
     track.append(card);
   }
   section.append(heading, track);
-  return { node: section, connect: () => connectTrack(track, previous, next) };
+  return { node: section, title: group.title, connect: () => connectTrack(track, previous, next) };
 }

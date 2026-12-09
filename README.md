@@ -36,7 +36,7 @@ Abre [http://localhost:8000](http://localhost:8000). El servidor local permite c
 
 ## Editar las galerías
 
-Cada proyecto tiene una galería independiente. La primera ventana visible es la vista general. Las flechas, los indicadores, los gestos táctiles y el trackpad cambian de ventana. Con el foco en la galería también funcionan las teclas Izquierda, Derecha, Inicio y Fin. Las imágenes se amplían al seleccionarlas y el visor se cierra con Escape, el botón de cierre o al pulsar el fondo.
+La página muestra un proyecto y un grupo de habilidades a la vez. Para cambiar de proyecto o de grupo, usa las flechas o los puntos junto al encabezado de la sección. Dentro del proyecto, los controles inferiores cambian de ventana. Dentro del grupo de habilidades, las flechas junto al nombre del grupo recorren las tarjetas. También puedes usar gestos táctiles, el trackpad o, con el foco en la galería, las teclas Izquierda, Derecha, Inicio y Fin. Las imágenes se amplían al seleccionarlas y el visor se cierra con Escape, el botón de cierre o al pulsar el fondo.
 
 ### Proyectos y ventanas
 
